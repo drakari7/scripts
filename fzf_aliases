@@ -26,7 +26,8 @@ _fzz_open() {
     "$opener" "${paths[@]}"                   # blocks until you exit
     paths=("${paths[@]:A}")                    # -> absolute paths
     print -Pn "%F{green}↪ opened:%f "; print -r -- "${(j:, :)paths}"
-    print -rn -- "${(pj:\n:)paths}" | _clip
+    # Also copy the path to clipboard
+    # print -rn -- "${(pj:\n:)paths}" | _clip
 }
 nf() { _fzz_open nvim; }
 lf() { _fzz_open less; }
